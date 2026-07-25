@@ -55,3 +55,7 @@ The plugin categorizes locations into several types:
 - Skyrim Special Edition (1.5.97 or higher)
 - Address Library
 - SKSE64
+
+# Build instructions:
+
+clone recursively and run `xmake`
