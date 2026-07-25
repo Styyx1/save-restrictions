@@ -1,15 +1,24 @@
 #pragma once
 
-namespace MOD
+#include "RE/B/BookMenu.h"
+#include "RE/I/IMenu.h"
+#include "REL/Relocation.h"
+namespace SSR
 {
 void InstallHooks();
 
-// Example hook stub — replace with your target and args.
-// For WriteCall5:  static void Call(...);
-// For WriteVFunc:  static void Call(RE::SomeClass* a_this, ...);
-struct ExampleHook
+struct PlayerUpdateHook
 {
-    static void Call();
+    static void Call(RE::PlayerCharacter* a_player, float a_deltaTime);
     static inline REL::Relocation<decltype(Call)> func;
 };
-} // namespace MOD
+
+struct BookMenuHook
+{
+    static RE::UI_MESSAGE_RESULTS Call(RE::BookMenu* a_menu, RE::UIMessage& a_msg);
+    static inline REL::Relocation<decltype(Call)> func;
+    static inline void SetInProg(bool a_set) { _inProg = a_set; }
+    static inline bool _inProg{false};
+};
+
+} // namespace SSR

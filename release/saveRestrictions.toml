@@ -1,0 +1,12 @@
+[Saving.Toggles]
+bDisableSavesInCombat = true
+bScaleSaveDifficulty = false
+bOnlyWhileSitting = true
+
+[Saving.Settings]
+fTemporarySaveTime = 120.0
+iSaveDifficulty = 0
+iSaveNotificationVariant = 2
+
+[Saving.Text]
+sTemporarySaveMessage = "You can now save for {} seconds yoo"
