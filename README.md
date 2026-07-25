@@ -49,12 +49,9 @@ The plugin categorizes locations into several types:
 ## Installation
 1. Install with your mod manager
 2. Configure `saveRestrictions.toml` to customize behavior
-3. Launch Skyrim with SKSE64
 
 ## Requirements
-- Skyrim Special Edition (1.5.97 or higher)
 - Address Library
-- SKSE64
 
 # Build instructions:
 
