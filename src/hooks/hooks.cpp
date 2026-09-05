@@ -14,7 +14,7 @@ namespace SSR
 
 void PlayerUpdateHook::Call(RE::PlayerCharacter* a_player, float a_deltaTime)
 {
-    auto saver = REX::Singleton<SaveHandler>::GetSingleton();
+    auto saver = REX::TSingleton<SaveHandler>::GetSingleton();
 
     saver->MapAllowLocToSettingsDiff();
     saver->UpdateSaveState();
@@ -39,12 +39,6 @@ void PlayerUpdateHook::Call(RE::PlayerCharacter* a_player, float a_deltaTime)
     func(a_player, a_deltaTime);
 }
 
-void InstallHooks()
-{
-    HookUtils::WriteVFunc<RE::PlayerCharacter, 0, 0xad, PlayerUpdateHook>();
-    HookUtils::WriteVFunc<RE::BookMenu, 0, 0x4, BookMenuHook>();
-    logs::info("Hooks installed.");
-}
 RE::UI_MESSAGE_RESULTS BookMenuHook::Call(RE::BookMenu* a_menu, RE::UIMessage& a_msg)
 {
     auto book = a_menu->GetTargetForm();

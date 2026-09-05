@@ -3,7 +3,7 @@
 namespace SSR
 {
 
-struct SaveHandler : REX::Singleton<SaveHandler>
+struct SaveHandler : REX::TSingleton<SaveHandler>
 {
     enum struct SaveEnableState : bool
     {
@@ -31,9 +31,9 @@ struct SaveHandler : REX::Singleton<SaveHandler>
         kLegendary  = 5,
     };
 
-    using SaveEnableEnum   = REX::Enum<SaveEnableState, bool>;
-    using SaveAllowLocEnum = REX::Enum<SaveAllowLocation, uint32_t>;
-    using GameDiff         = REX::Enum<GameDifficulty, uint8_t>;
+    using SaveEnableEnum   = REX::TEnum<SaveEnableState, bool>;
+    using SaveAllowLocEnum = REX::TEnum<SaveAllowLocation, uint32_t>;
+    using GameDiff         = REX::TEnum<GameDifficulty, uint8_t>;
 
     SaveEnableEnum GetSaveState() const { return _saveState; }
     void SetSaveState(SaveEnableEnum a_state) { _saveState = a_state; }

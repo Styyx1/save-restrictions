@@ -1,0 +1,7 @@
+name = "styyx-save-restrictions"
+description = "Limits where and when you can save"
+modversion = "3.1.0"
+
+[configs]
+commonlib_toml = true
+use-fui = true

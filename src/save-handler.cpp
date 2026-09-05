@@ -12,7 +12,7 @@ namespace SSR
 SaveHandler::GameDiff SSR::SaveHandler::GetDifficultyFromGame() const
 {
     auto player = RE::PlayerCharacter::GetSingleton();
-    logs::info("difficulty is: {}", player->difficulty);
+    REX::INFO("difficulty is: {}", player->difficulty);
     return static_cast<GameDifficulty>(player->difficulty);
 }
 bool SaveHandler::IsInn(RE::BGSLocation* a_loc)
@@ -195,7 +195,7 @@ bool SaveHandler::GetIsSaveAllowedHere()
     auto playerLoc = player->GetCurrentLocation();
 
     bool result = false;
-    logs::info("Save Restriction is: {}", magic_enum::enum_name<SaveAllowLocation>(saveres));
+    REX::INFO("Save Restriction is: {}", magic_enum::enum_name<SaveAllowLocation>(saveres));
     switch (saveres)
     {
         case SaveAllowLocation::kEverywhere:
@@ -289,7 +289,7 @@ void SaveHandler::MapAllowLocToSettingsDiff()
         default:
             break;
     }
-    logs::info("selected save difficulty is: {}",
+    REX::INFO("selected save difficulty is: {}",
                magic_enum::enum_name<SaveAllowLocation>(GetSaveLocationRestriction().get()));
 }
 bool SaveHandler::AdjustRestrictionWithDiff()
